@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SALONE ARCHIVE™ — Vintage Streetwear | salonearchive.com</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Editorial Fonts: Playfair Display, Oswald, Inter, Space Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;1,400;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bone: '#F5F2EB',
+            'bone-dark': '#EAE5D9',
+            ink: '#121212',
+            forest: '#1E3F20',
+            'forest-light': '#2B562E',
+            stone: '#D8D2C5',
+            amber: '#B8860B',
+            'faded-navy': '#243547',
+          },
+          fontFamily: {
+            display: ['Oswald', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['Space Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F5F2EB;
+      color: #121212;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .paper-grain {
+      background-image: radial-gradient(rgba(18, 18, 18, 0.04) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 36s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F5F2EB; }
+    ::-webkit-scrollbar-thumb { background: #C4BDB0; }
+    ::-webkit-scrollbar-thumb:hover { background: #121212; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .archive-stamp {
+      border: 1.5px solid currentColor;
+      box-shadow: inset 0 0 0 1px rgba(245, 242, 235, 0.45);
+    }
+  </style>
+</head>
+<body class="paper-grain antialiased selection:bg-forest selection:text-bone">
+
+  <!-- TOP ANNOUNCEMENT TICKER -->
+  <div class="bg-ink text-bone text-[11px] font-mono tracking-widest uppercase py-2.5 overflow-hidden border-b border-stone/20">
+    <div id="ticker-content" class="animate-marquee">
+      <!-- Populated dynamically -->
+    </div>
+  </div>
+
+  <!-- STICKY NAVIGATION HEADER -->
+  <header class="sticky top-0 z-40 bg-bone/95 backdrop-blur-md border-b border-stone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+
+        <!-- Left Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2 -ml-2 text-ink hover:text-forest focus:outline-none cursor-pointer">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M4 7h16M4 12h16M4 17h12" />
+          </svg>
+        </button>
+
+        <!-- Brand Logo -->
+        <a href="#" class="flex flex-col items-start lg:items-start text-left group shrink-0">
+          <span id="nav-brand-name" class="font-display font-bold text-lg sm:text-2xl tracking-[0.14em] leading-none text-ink group-hover:text-forest transition-colors">
+            SALONE ARCHIVE™
+          </span>
+          <span id="nav-brand-sub" class="font-mono text-[9px] tracking-[0.22em] text-forest uppercase mt-1">
+            salonearchive.com
+          </span>
+        </a>
+
+        <!-- Center Navigation Links (Desktop) -->
+        <nav class="hidden lg:flex items-center space-x-5 text-[11px] font-mono uppercase tracking-wider">
+          <a href="#catalog" onclick="filterByCategory('All')" class="hover:text-forest transition-colors py-1 border-b border-transparent hover:border-forest">Shop All</a>
+          <a href="#catalog" onclick="filterByCategory('Vintage Tees')" class="hover:text-forest transition-colors py-1 border-b border-transparent hover:border-forest">Tees</a>
+          <a href="#catalog" onclick="filterByCategory('Hoodies')" class="hover:text-forest transition-colors py-1 border-b border-transparent hover:border-forest">Hoodies</a>
+          <a href="#catalog" onclick="filterByCategory('Varsity Jackets')" class="hover:text-forest transition-colors py-1 border-b border-transparent hover:border-forest">Jackets &amp; Vests</a>
+          <a href="#catalog" onclick="filterByCategory('Hats')" class="hover:text-forest transition-colors py-1 border-b border-transparent hover:border-forest">Accessories</a>
+          <button onclick="openSizeGuideModal()" class="hover:text-forest transition-colors py-1 border-b border-transparent hover:border-forest uppercase cursor-pointer">Size Guide</button>
+          <a href="#policies" class="hover:text-forest transition-colors py-1 border-b border-transparent hover:border-forest">Policies</a>
+        </nav>
+
+        <!-- Right Controls: Search Toggle, Edit Store, Shopping Bag -->
+        <div class="flex items-center space-x-2 sm:space-x-2.5">
+          <button id="toggle-search-btn" aria-label="Search Archive" class="p-2 rounded border border-stone hover:border-ink text-ink hover:text-forest transition-colors cursor-pointer" title="Search Catalog">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35M17 11A6 6 0 105 11a6 6 0 0012 0z" />
+            </svg>
+          </button>
+
+          <button id="open-admin-btn" class="inline-flex items-center space-x-1.5 border border-amber bg-amber/15 hover:bg-amber hover:text-ink text-ink font-bold transition-colors px-3 py-2 rounded text-[11px] font-mono uppercase tracking-wider cursor-pointer" title="Open Store Editor">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+            </svg>
+            <span class="hidden sm:inline">Edit Store</span>
+          </button>
+
+          <button id="open-cart-btn" class="relative flex items-center space-x-2 bg-ink text-bone hover:bg-forest transition-colors px-3.5 py-2 rounded text-xs font-mono uppercase tracking-wider cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span class="hidden sm:inline">Bag</span>
+            <span id="cart-badge" class="inline-flex items-center justify-center bg-amber text-ink font-bold text-[10px] w-5 h-5 rounded-full">
+              0
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Header Search Bar (Collapsible) -->
+      <div id="header-search-bar" class="hidden pb-3 pt-1 border-t border-stone/60">
+        <div class="relative flex items-center">
+          <input type="text" id="header-search-input" placeholder="Search by product name, serial code (e.g., ARC-004), or category..." class="w-full bg-bone border border-stone focus:border-ink rounded px-4 py-2.5 text-xs font-mono placeholder:text-ink/40 focus:outline-none" />
+          <button onclick="document.getElementById('header-search-bar').classList.add('hidden')" class="absolute right-3 font-mono text-xs text-ink/50 hover:text-ink cursor-pointer">✕</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-bone border-b border-stone px-4 pt-3 pb-5 space-y-2.5 font-mono text-xs uppercase tracking-wider">
+      <a href="#catalog" onclick="filterByCategory('All'); closeMobileMenu();" class="block py-2 border-b border-stone/50">01 // Shop All</a>
+      <a href="#catalog" onclick="filterByCategory('Vintage Tees'); closeMobileMenu();" class="block py-2 border-b border-stone/50">02 // Vintage Tees</a>
+      <a href="#catalog" onclick="filterByCategory('Hoodies'); closeMobileMenu();" class="block py-2 border-b border-stone/50">03 // Hoodies</a>
+      <a href="#catalog" onclick="filterByCategory('Varsity Jackets'); closeMobileMenu();" class="block py-2 border-b border-stone/50">04 // Jackets &amp; Vests</a>
+      <a href="#catalog" onclick="filterByCategory('Hats'); closeMobileMenu();" class="block py-2 border-b border-stone/50">05 // Hats &amp; Socks</a>
+      <button onclick="openSizeGuideModal(); closeMobileMenu();" class="block w-full text-left py-2 border-b border-stone/50 uppercase">06 // Size Guide (S–XXL)</button>
+      <a href="#policies" onclick="closeMobileMenu();" class="block py-2 border-b border-stone/50">07 // Shipping &amp; Returns</a>
+      <button onclick="openAdminDrawer('products'); closeMobileMenu();" class="block w-full text-left py-2 text-forest font-bold uppercase">08 // Edit Store / Upload Products</button>
+    </div>
+  </header>
+
+  <!-- EDITORIAL HERO SECTION -->
+  <section class="relative border-b border-stone overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[540px]">
+
+        <!-- Hero Left Editorial Copy -->
+        <div class="lg:col-span-7 p-6 sm:p-12 lg:p-16 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-stone">
+          <div>
+            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded border border-forest/40 bg-forest/5 text-forest font-mono text-[11px] uppercase tracking-widest mb-6">
+              <span class="w-2 h-2 rounded-full bg-forest animate-pulse"></span>
+              <span>Archive Release 001 // International &amp; Africa-Wide</span>
+            </div>
+
+            <h1 class="font-display font-bold text-4xl sm:text-6xl xl:text-7xl uppercase tracking-tight leading-[0.95] text-ink">
+              <span id="hero-brand-title">SALONE ARCHIVE™</span> — <br/>
+              <span class="font-serif italic font-normal lowercase text-forest tracking-normal">vintage</span> streetwear
+            </h1>
+
+            <p id="hero-tagline" class="mt-6 max-w-xl text-sm sm:text-base text-ink/80 leading-relaxed">
+              Launching heavy-milled Vintage Tees, 480 GSM Hoodies, Varsity Jackets, Utility Vests, Hats, and Ribbed Socks. Crafted for heritage collectors with <strong>4–8 business days delivery</strong> across Africa &amp; worldwide.
+            </p>
+
+            <!-- Payment & Delivery Trust Badges -->
+            <div class="mt-6 flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-ink/75">
+              <span class="px-2.5 py-1 bg-bone-dark border border-stone rounded">4–8 Business Days</span>
+              <span class="px-2.5 py-1 bg-bone-dark border border-stone rounded">Cash on Delivery</span>
+              <span class="px-2.5 py-1 bg-bone-dark border border-stone rounded">Apple Pay</span>
+              <span class="px-2.5 py-1 bg-bone-dark border border-stone rounded">Card Payment</span>
+              <span class="px-2.5 py-1 bg-bone-dark border border-stone rounded">Sizes S–XXL</span>
+            </div>
+          </div>
+
+          <div class="mt-10 pt-6 border-t border-stone/70 flex flex-wrap items-center gap-3 sm:gap-4">
+            <a href="#catalog" class="inline-flex items-center justify-center bg-forest hover:bg-ink text-bone font-mono text-xs uppercase tracking-widest px-7 py-4 rounded transition-colors">
+              Shop The Archive &rarr;
+            </a>
+            <button onclick="openAdminDrawer('products')" class="inline-flex items-center justify-center border border-ink hover:bg-ink hover:text-bone text-ink font-mono text-xs uppercase tracking-widest px-6 py-4 rounded transition-colors cursor-pointer">
+              Edit Store / Upload Products
+            </button>
+          </div>
+        </div>
+
+        <!-- Hero Right Visual Specimen Card -->
+        <div class="lg:col-span-5 bg-bone-dark/60 p-6 sm:p-10 flex flex-col justify-between relative">
+          <div class="flex items-center justify-between font-mono text-[11px] text-ink/60 uppercase">
+            <span id="hero-specimen-code">SPECIMEN: ARC-004</span>
+            <span id="hero-count-label">8 PIECES // USD</span>
+          </div>
+
+          <div id="hero-featured-card" class="my-6 relative bg-bone border border-stone rounded-lg p-6 shadow-sm">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div class="flex items-center justify-between pt-2">
+            <div class="flex items-center space-x-2">
+              <span class="w-4 h-4 rounded-sm bg-forest border border-ink/20" title="Forest Green"></span>
+              <span class="w-4 h-4 rounded-sm bg-bone border border-ink/30" title="Warm Bone"></span>
+              <span class="w-4 h-4 rounded-sm bg-ink border border-ink/20" title="Charcoal Ink"></span>
+              <span class="w-4 h-4 rounded-sm bg-amber border border-ink/20" title="Antique Gold"></span>
+            </div>
+            <span class="font-mono text-[10px] uppercase tracking-wider text-ink/60">salonearchive.com</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCT CATALOG & FILTER SECTION -->
+  <section id="catalog" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="flex flex-col md:flex-row md:items-end justify-between pb-8 border-b border-stone gap-6">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-forest mb-2">Index // Drop 01 Launch (USD)</p>
+        <div class="flex flex-wrap items-center gap-4">
+          <h2 class="font-display font-bold text-3xl sm:text-5xl uppercase tracking-tight">Archive Catalog</h2>
+          <button onclick="openAdminDrawer('add')" class="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase border border-forest/50 bg-forest/10 hover:bg-forest hover:text-bone text-forest px-3 py-1.5 rounded transition-colors cursor-pointer">
+            + Upload Product
+          </button>
+        </div>
+      </div>
+
+      <!-- Search & Sort Controls -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search serial code or item..."
+          class="w-full sm:w-64 bg-bone border border-stone focus:border-ink rounded px-3.5 py-2 text-xs font-mono placeholder:text-ink/40 focus:outline-none"
+        />
+        <select id="sort-select" aria-label="Sort products" class="bg-bone border border-stone focus:border-ink rounded px-3.5 py-2 text-xs font-mono uppercase cursor-pointer focus:outline-none">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High ($)</option>
+          <option value="price-desc">Price: High to Low ($)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <div id="category-filters" class="flex items-center gap-2 overflow-x-auto py-6 no-scrollbar">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mt-2">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Empty Search State -->
+    <div id="empty-state" class="hidden text-center py-16 border border-dashed border-stone rounded-lg mt-6">
+      <p class="font-mono text-sm uppercase text-ink/70">No archival garments matched your filter.</p>
+      <button onclick="resetFilters()" class="mt-4 bg-ink text-bone font-mono text-xs uppercase px-5 py-2.5 rounded cursor-pointer">
+        Reset Filters
+      </button>
+    </div>
+  </section>
+
+  <!-- EDITABLE BRAND OVERVIEW & ARCHIVE NOTES SECTION -->
+  <section id="brand-overview" class="py-16 sm:py-24 border-y border-stone bg-bone-dark/50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
+        <div>
+          <div class="inline-block archive-stamp px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-forest mb-3">
+            SALONE ARCHIVE™ STANDARD
+          </div>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl uppercase tracking-tight">Brand Overview &amp; Notes</h2>
+        </div>
+        <button onclick="openAdminDrawer('brand')" class="self-start sm:self-auto inline-flex items-center gap-2 border border-ink hover:bg-ink hover:text-bone font-mono text-xs uppercase px-4 py-2.5 rounded transition-colors cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+          </svg>
+          Edit Brand Story &amp; Notes
+        </button>
+      </div>
+
+      <div class="bg-bone border border-stone rounded-lg p-6 sm:p-10 shadow-2xs">
+        <p id="overview-story-text" class="font-serif italic text-2xl sm:text-3xl text-ink leading-snug whitespace-pre-line"></p>
+      </div>
+
+      <div id="archive-notes" class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+        <div class="bg-bone border border-stone rounded-lg p-6">
+          <span class="font-mono text-xs text-amber font-bold uppercase tracking-wider">01 // Craft &amp; Quality</span>
+          <p id="note-craft-text" class="font-mono text-xs text-ink/80 mt-3 leading-relaxed whitespace-pre-line"></p>
+        </div>
+        <div class="bg-bone border border-stone rounded-lg p-6">
+          <span class="font-mono text-xs text-amber font-bold uppercase tracking-wider">02 // Shipping &amp; Delivery</span>
+          <p id="note-shipping-text" class="font-mono text-xs text-ink/80 mt-3 leading-relaxed whitespace-pre-line"></p>
+        </div>
+        <div class="bg-bone border border-stone rounded-lg p-6">
+          <span class="font-mono text-xs text-amber font-bold uppercase tracking-wider">03 // Care &amp; Sizing</span>
+          <p id="note-care-text" class="font-mono text-xs text-ink/80 mt-3 leading-relaxed whitespace-pre-line"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEDICATED SHIPPING, RETURNS & PAYMENTS POLICY SECTION -->
+  <section id="policies" class="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-stone">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-forest mb-2">Trust &amp; Dispatch Standard</p>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl uppercase tracking-tight">Shipping, Returns &amp; Payments</h2>
+      </div>
+      <button onclick="openSizeGuideModal()" class="self-start md:self-auto border border-ink hover:bg-ink hover:text-bone font-mono text-xs uppercase px-4 py-2.5 rounded transition-colors cursor-pointer">
+        View S–XXL Size Guide &rarr;
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+      <!-- Delivery Card -->
+      <div class="bg-bone border border-stone rounded-lg p-6">
+        <div class="w-10 h-10 rounded bg-forest text-bone flex items-center justify-center font-mono text-sm font-bold mb-4">01</div>
+        <h3 class="font-display font-bold text-xl uppercase">4–8 Business Days Delivery</h3>
+        <p class="font-mono text-xs text-ink/75 mt-2 leading-relaxed">
+          We ship <strong>internationally and Africa-wide</strong> (including Sierra Leone, Nigeria, Ghana, South Africa, Kenya, UAE, UK, USA, and Europe). Orders arrive within <strong>4–8 business days</strong>. Free shipping unlocks on orders over <strong>$200 USD</strong>.
+        </p>
+      </div>
+
+      <!-- Returns Card -->
+      <div class="bg-bone border border-stone rounded-lg p-6">
+        <div class="w-10 h-10 rounded bg-ink text-bone flex items-center justify-center font-mono text-sm font-bold mb-4">02</div>
+        <h3 class="font-display font-bold text-xl uppercase">Same-Day / 4–8 Day Returns</h3>
+        <p class="font-mono text-xs text-ink/75 mt-2 leading-relaxed">
+          Initiate a return or size exchange on the <strong>same day of delivery</strong> or within the <strong>4–8 business day return period</strong>. Items must be unworn, unwashed, and include original archive tags. Contact <a href="mailto:support@salesarchive.com" class="underline text-forest">support@salesarchive.com</a>.
+        </p>
+      </div>
+
+      <!-- Payments Card -->
+      <div class="bg-bone border border-stone rounded-lg p-6">
+        <div class="w-10 h-10 rounded bg-amber text-ink flex items-center justify-center font-mono text-sm font-bold mb-4">03</div>
+        <h3 class="font-display font-bold text-xl uppercase">Accepted Payments (USD)</h3>
+        <p class="font-mono text-xs text-ink/75 mt-2 leading-relaxed">
+          Shop securely using your preferred payment method at checkout:
+        </p>
+        <ul class="mt-3 space-y-1.5 font-mono text-xs text-ink font-bold">
+          <li>✓ Cash on Delivery (COD)</li>
+          <li>✓ Apple Pay</li>
+          <li>✓ Card Payment (Visa / Mastercard)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER & NEWSLETTER -->
+  <footer class="bg-ink text-bone border-t border-stone/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-bone/15">
+
+        <!-- Brand Column -->
+        <div class="lg:col-span-5">
+          <div id="footer-brand-name" class="font-display font-bold text-2xl tracking-[0.14em]">SALONE ARCHIVE™</div>
+          <div class="font-mono text-[11px] tracking-[0.16em] text-amber mt-1">
+            salonearchive.com <span class="text-bone/40 mx-1">|</span> <span class="text-bone/70">Backup: salonearchivestore.com</span>
+          </div>
+          <p class="text-xs text-bone/70 mt-4 max-w-sm leading-relaxed">
+            Vintage streetwear rooted in heritage craft. Delivering worldwide and across Africa in 4–8 business days. All prices in USD ($).
+          </p>
+          <div class="mt-5 space-y-1.5 font-mono text-xs">
+            <div><span class="text-bone/50">Official Email:</span> <a href="mailto:support@salesarchive.com" class="text-amber hover:underline">support@salesarchive.com</a></div>
+            <div><span class="text-bone/50">Social Media:</span> <span class="text-bone">@SALONE ARCHIVE™ (IG / TikTok / X)</span></div>
+          </div>
+          <div class="mt-5 flex flex-wrap gap-2 font-mono text-[10px] uppercase">
+            <span class="px-2.5 py-1 rounded border border-bone/25 bg-bone/5">Cash on Delivery</span>
+            <span class="px-2.5 py-1 rounded border border-bone/25 bg-bone/5">Apple Pay</span>
+            <span class="px-2.5 py-1 rounded border border-bone/25 bg-bone/5">Card Payment</span>
+          </div>
+        </div>
+
+        <!-- Archive Directory -->
+        <div class="lg:col-span-3 font-mono text-xs space-y-2.5">
+          <div class="text-amber uppercase tracking-wider mb-3">Archive Directory</div>
+          <div><a href="#catalog" onclick="filterByCategory('Vintage Tees')" class="text-bone/75 hover:text-bone">Vintage Tees</a></div>
+          <div><a href="#catalog" onclick="filterByCategory('Hoodies')" class="text-bone/75 hover:text-bone">Hoodies</a></div>
+          <div><a href="#catalog" onclick="filterByCategory('Varsity Jackets')" class="text-bone/75 hover:text-bone">Varsity Jackets</a></div>
+          <div><a href="#catalog" onclick="filterByCategory('Vests')" class="text-bone/75 hover:text-bone">Utility Vests</a></div>
+          <div><a href="#catalog" onclick="filterByCategory('Hats')" class="text-bone/75 hover:text-bone">Hats</a></div>
+          <div><a href="#catalog" onclick="filterByCategory('Socks')" class="text-bone/75 hover:text-bone">Socks</a></div>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="lg:col-span-4">
+          <div class="font-mono text-xs text-amber uppercase tracking-wider mb-3">Join the Archive List</div>
+          <p class="text-xs text-bone/70 mb-4">Get early access to Drop 02, restocks, and private archive releases.</p>
+          <form id="newsletter-form" class="flex gap-2">
+            <input type="email" id="newsletter-email" required placeholder="collector@domain.com" class="flex-1 bg-bone/10 border border-bone/25 rounded px-3.5 py-2.5 text-xs font-mono text-bone placeholder:text-bone/40 focus:outline-none focus:border-amber" />
+            <button type="submit" class="bg-amber hover:bg-bone text-ink font-mono text-xs font-bold uppercase px-4 py-2.5 rounded transition-colors cursor-pointer">
+              Join
+            </button>
+          </form>
+          <p id="newsletter-msg" class="hidden font-mono text-[11px] text-amber mt-2">
+            ✓ Welcome to the SALONE ARCHIVE™ private registry.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] font-mono text-bone/50 gap-4">
+        <p>© 2026 SALONE ARCHIVE™ (salonearchive.com). ALL RIGHTS RESERVED.</p>
+        <div class="flex flex-wrap gap-5 uppercase">
+          <button onclick="openSizeGuideModal()" class="hover:text-bone uppercase cursor-pointer">Size Guide</button>
+          <a href="#policies" class="hover:text-bone">Policies</a>
+          <button onclick="openAdminDrawer('backup')" class="hover:text-bone uppercase cursor-pointer">Backup Data</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- BUILT-IN EDIT STORE / ADMIN DRAWER PANEL                               -->
+  <!-- ===================================================================== -->
+  <div id="admin-overlay" class="fixed inset-0 z-50 hidden bg-ink/70 backdrop-blur-xs">
+    <div class="fixed left-0 top-0 h-full w-full max-w-2xl bg-bone border-r border-stone shadow-2xl flex flex-col">
+
+      <div class="p-5 border-b border-stone bg-bone-dark flex items-center justify-between">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-forest font-bold">Store Owner Panel (Auto-Saved)</span>
+          <h3 class="font-display font-bold text-2xl uppercase tracking-wide leading-tight">Edit Store / Admin Mode</h3>
+        </div>
+        <button id="close-admin-btn" class="w-9 h-9 rounded-full border border-stone bg-bone flex items-center justify-center hover:bg-ink hover:text-bone transition-colors cursor-pointer">✕</button>
+      </div>
+
+      <!-- Admin Tabs -->
+      <div class="flex border-b border-stone bg-bone px-5 font-mono text-xs uppercase tracking-wider overflow-x-auto no-scrollbar">
+        <button data-admin-tab="products" class="admin-tab-btn py-3.5 px-4 border-b-2 border-forest text-forest font-bold whitespace-nowrap cursor-pointer">
+          1. Products (<span id="admin-product-count">0</span>)
+        </button>
+        <button data-admin-tab="brand" class="admin-tab-btn py-3.5 px-4 border-b-2 border-transparent text-ink/60 hover:text-ink whitespace-nowrap cursor-pointer">
+          2. Brand Info &amp; Notes
+        </button>
+        <button data-admin-tab="backup" class="admin-tab-btn py-3.5 px-4 border-b-2 border-transparent text-ink/60 hover:text-ink whitespace-nowrap cursor-pointer">
+          3. Backup &amp; Data
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
+
+        <!-- TAB 1: PRODUCTS -->
+        <div id="admin-tab-products" class="admin-tab-panel space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <p class="font-mono text-xs text-ink/70">Upload product photos, set USD prices, and manage sizes (S–XXL).</p>
+            <button onclick="openProductForm()" class="bg-forest hover:bg-ink text-bone font-mono text-xs uppercase tracking-wider px-4 py-2 rounded transition-colors cursor-pointer">
+              + Add New Product
+            </button>
+          </div>
+
+          <div id="admin-product-form-container" class="hidden bg-bone-dark/70 border border-forest/40 rounded-lg p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-stone pb-3">
+              <h4 id="product-form-title" class="font-display font-bold text-xl uppercase text-forest">Add New Product</h4>
+              <button onclick="closeProductForm()" class="font-mono text-xs text-ink/60 hover:text-ink cursor-pointer">Cancel ✕</button>
+            </div>
+
+            <form id="admin-product-form" class="space-y-4">
+              <input type="hidden" id="pf-id" />
+
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-start bg-bone border border-stone rounded-lg p-3.5">
+                <div class="sm:col-span-4 flex flex-col items-center">
+                  <div id="pf-image-preview" class="w-full h-32 bg-[#ECE7DA] border border-stone/70 rounded flex items-center justify-center overflow-hidden p-1">
+                    <span class="font-mono text-[10px] text-ink/40 uppercase text-center px-2">No photo uploaded</span>
+                  </div>
+                  <button type="button" id="pf-clear-img-btn" onclick="clearFormImage()" class="hidden mt-2 text-[10px] font-mono text-red-700 hover:underline uppercase cursor-pointer">
+                    Remove Photo
+                  </button>
+                </div>
+                <div class="sm:col-span-8 space-y-2.5">
+                  <label class="block font-mono text-[10px] uppercase font-bold text-ink">Upload Image File or Paste URL</label>
+                  <input type="file" id="pf-image-file" accept="image/*" class="block w-full text-[11px] font-mono text-ink/70 file:mr-3 file:py-1.5 file:px-3 file:rounded file:border file:border-ink file:text-[10px] file:font-mono file:uppercase file:bg-ink file:text-bone hover:file:bg-forest cursor-pointer" />
+                  <div class="font-mono text-[10px] text-ink/50">— OR paste an image URL —</div>
+                  <input type="url" id="pf-image-url" placeholder="https://example.com/product.jpg" class="w-full bg-bone border border-stone rounded px-3 py-1.5 text-xs font-mono focus:outline-none focus:border-ink" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="sm:col-span-2">
+                  <label class="block font-mono text-[10px] uppercase text-ink/70 mb-1">Product Title *</label>
+                  <input type="text" id="pf-name" required placeholder="e.g., Heavyweight Boxy Vintage Tee" class="w-full bg-bone border border-stone rounded px-3 py-2 text-xs font-mono focus:outline-none focus:border-ink" />
+                </div>
+                <div>
+                  <label class="block font-mono text-[10px] uppercase text-ink/70 mb-1">Price (USD $) *</label>
+                  <input type="number" id="pf-price" required min="1" step="0.01" placeholder="55" class="w-full bg-bone border border-stone rounded px-3 py-2 text-xs font-mono focus:outline-none focus:border-ink" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block font-mono text-[10px] uppercase text-ink/70 mb-1">Category *</label>
+                  <select id="pf-category" class="w-full bg-bone border border-stone rounded px-3 py-2 text-xs font-mono focus:outline-none focus:border-ink">
+                    <option value="Vintage Tees">Vintage Tees</option>
+                    <option value="Hoodies">Hoodies</option>
+                    <option value="Varsity Jackets">Varsity Jackets</option>
+                    <option value="Vests">Vests</option>
+                    <option value="Hats">Hats</option>
+                    <option value="Socks">Socks</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-mono text-[10px] uppercase text-ink/70 mb-1">Serial Code</label>
+                  <input type="text" id="pf-code" placeholder="ARC-009" class="w-full bg-bone border border-stone rounded px-3 py-2 text-xs font-mono focus:outline-none focus:border-ink" />
+                </div>
+                <div>
+                  <label class="block font-mono text-[10px] uppercase text-ink/70 mb-1">Fabric Weight</label>
+                  <input type="text" id="pf-fabric" placeholder="280 GSM Heavy Cotton" class="w-full bg-bone border border-stone rounded px-3 py-2 text-xs font-mono focus:outline-none focus:border-ink" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block font-mono text-[10px] uppercase text-ink/70 mb-1">Colorway</label>
+                  <input type="text" id="pf-colorway" placeholder="Washed Charcoal" class="w-full bg-bone border border-stone rounded px-3 py-2 text-xs font-mono focus:outline-none focus:border-ink" />
+                </div>
+                <div>
+                  <label class="block font-mono text-[10px] uppercase text-ink/70 mb-1">Badge Label</label>
+                  <input type="text" id="pf-badge" placeholder="Drop 01" class="w-full bg-bone border border-stone rounded px-3 py-2 text-xs font-mono focus:outline-none focus:border-ink" />
+                </div>
+                <div>
+                  <label class="block font-mono text-[10px] uppercase text-ink/70 mb-1">Sizes (comma separated)</label>
+                  <input type="text" id="pf-sizes" placeholder="S, M, L, XL, XXL" class="w-full bg-bone border border-stone rounded px-3 py-2 text-xs font-mono focus:outline-none focus:border-ink" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-ink/70 mb-1">Description / Archive Notes</label>
+                <textarea id="pf-notes" rows="3" placeholder="Details about fit, fabric wash, print, and craft..." class="w-full bg-bone border border-stone rounded px-3 py-2 text-xs font-mono focus:outline-none focus:border-ink"></textarea>
+              </div>
+
+              <div class="flex justify-end gap-3 pt-2">
+                <button type="button" onclick="closeProductForm()" class="border border-stone hover:border-ink px-4 py-2 rounded font-mono text-xs uppercase cursor-pointer">Cancel</button>
+                <button type="submit" class="bg-ink hover:bg-forest text-bone px-6 py-2 rounded font-mono text-xs uppercase tracking-wider cursor-pointer">Save Product</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="admin-products-list" class="space-y-3"></div>
+        </div>
+
+        <!-- TAB 2: BRAND INFO & NOTES -->
+        <div id="admin-tab-brand" class="admin-tab-panel hidden space-y-5">
+          <form id="admin-brand-form" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-ink/70 mb-1">Brand Name</label>
+                <input type="text" id="bf-name" required class="w-full bg-bone border border-stone rounded px-3 py-2 text-xs font-mono focus:outline-none focus:border-ink" />
+              </div>
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-ink/70 mb-1">Domain / Subtitle</label>
+                <input type="text" id="bf-sub" required class="w-full bg-bone border border-stone rounded px-3 py-2 text-xs font-mono focus:outline-none focus:border-ink" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-ink/70 mb-1">Announcement Ticker Text</label>
+              <input type="text" id="bf-ticker" class="w-full bg-bone border border-stone rounded px-3 py-2 text-xs font-mono focus:outline-none focus:border-ink" />
+            </div>
+
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-ink/70 mb-1">Hero Tagline</label>
+              <textarea id="bf-tagline" rows="3" class="w-full bg-bone border border-stone rounded px-3 py-2 text-xs font-mono focus:outline-none focus:border-ink"></textarea>
+            </div>
+
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-ink/70 mb-1">Brand Overview / Story</label>
+              <textarea id="bf-overview" rows="4" class="w-full bg-bone border border-stone rounded px-3 py-2 text-xs font-mono focus:outline-none focus:border-ink"></textarea>
+            </div>
+
+            <div class="space-y-3 pt-2 border-t border-stone">
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-amber font-bold mb-1">Note 01 // Craft &amp; Quality</label>
+                <textarea id="bf-note-craft" rows="3" class="w-full bg-bone border border-stone rounded px-3 py-2 text-xs font-mono focus:outline-none focus:border-ink"></textarea>
+              </div>
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-amber font-bold mb-1">Note 02 // Shipping &amp; Delivery</label>
+                <textarea id="bf-note-shipping" rows="3" class="w-full bg-bone border border-stone rounded px-3 py-2 text-xs font-mono focus:outline-none focus:border-ink"></textarea>
+              </div>
+              <div>
+                <label class="block font-mono text-[10px] uppercase text-amber font-bold mb-1">Note 03 // Care &amp; Sizing</label>
+                <textarea id="bf-note-care" rows="3" class="w-full bg-bone border border-stone rounded px-3 py-2 text-xs font-mono focus:outline-none focus:border-ink"></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full bg-forest hover:bg-ink text-bone font-mono text-xs uppercase tracking-widest py-3.5 rounded transition-colors cursor-pointer">
+              Save Brand Info &amp; Update Store Live
+            </button>
+          </form>
+        </div>
+
+        <!-- TAB 3: BACKUP & DATA -->
+        <div id="admin-tab-backup" class="admin-tab-panel hidden space-y-6">
+          <div class="bg-bone border border-stone rounded-lg p-5">
+            <h4 class="font-display font-bold text-lg uppercase">Auto-Save Active (localStorage)</h4>
+            <p class="font-mono text-xs text-ink/75 mt-1 leading-relaxed">
+              Every edit you make—uploaded images, USD prices, new products, and brand notes—is automatically saved in your browser.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-bone-dark/60 border border-stone rounded-lg p-5 flex flex-col justify-between gap-4">
+              <div>
+                <h4 class="font-display font-bold text-lg uppercase">Export Backup</h4>
+                <p class="font-mono text-[11px] text-ink/70 mt-1">Download all products, photos, and settings as a <strong>.json</strong> file.</p>
+              </div>
+              <button onclick="exportStoreJSON()" class="w-full bg-ink hover:bg-forest text-bone font-mono text-xs uppercase py-3 rounded transition-colors cursor-pointer">
+                Download .JSON Backup
+              </button>
+            </div>
+            <div class="bg-bone-dark/60 border border-stone rounded-lg p-5 flex flex-col justify-between gap-4">
+              <div>
+                <h4 class="font-display font-bold text-lg uppercase">Import Backup</h4>
+                <p class="font-mono text-[11px] text-ink/70 mt-1">Restore a saved <strong>.json</strong> store backup file.</p>
+              </div>
+              <label class="w-full block text-center bg-bone border border-ink hover:bg-ink hover:text-bone text-ink font-mono text-xs uppercase py-3 rounded transition-colors cursor-pointer">
+                Upload .JSON File
+                <input type="file" accept=".json,application/json" class="hidden" onchange="importStoreJSON(event)" />
+              </label>
+            </div>
+          </div>
+
+          <div class="bg-red-50 border border-red-200 rounded-lg p-5 space-y-3">
+            <h4 class="font-display font-bold text-lg uppercase text-red-900">Reset to Default Demo Store</h4>
+            <p class="font-mono text-[11px] text-red-800/80">Restores the original 8 SALONE ARCHIVE™ products (ARC-001 to ARC-008) and default copy.</p>
+            <button onclick="openResetConfirmModal()" class="border border-red-700 text-red-800 hover:bg-red-800 hover:text-bone font-mono text-xs uppercase px-4 py-2 rounded transition-colors cursor-pointer">
+              Reset Store
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT QUICK-VIEW MODAL -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/70 backdrop-blur-sm">
+    <div class="bg-bone border border-stone rounded-lg max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
+      <button onclick="closeProductModal()" aria-label="Close modal" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-bone border border-stone flex items-center justify-center text-ink hover:bg-ink hover:text-bone transition-colors cursor-pointer">✕</button>
+      <div id="modal-body" class="grid grid-cols-1 md:grid-cols-2"></div>
+    </div>
+  </div>
+
+  <!-- SIZE GUIDE MODAL (S, M, L, XL, XXL) -->
+  <div id="size-guide-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/70 backdrop-blur-sm">
+    <div class="bg-bone border border-stone rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative p-6 sm:p-8">
+      <button onclick="closeSizeGuideModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full border border-stone flex items-center justify-center hover:bg-ink hover:text-bone cursor-pointer">✕</button>
+      <span class="font-mono text-[10px] uppercase tracking-widest text-forest font-bold">SALONE ARCHIVE™ FIT SPEC</span>
+      <h3 class="font-display font-bold text-3xl uppercase mt-1">Size Guide (S – XXL)</h3>
+      <p class="font-mono text-xs text-ink/70 mt-2">Boxy vintage drop-shoulder silhouette. Measurements shown in <strong>inches (cm)</strong>.</p>
+
+      <div class="mt-6 space-y-6">
+        <div>
+          <h4 class="font-mono text-xs font-bold uppercase text-amber mb-2">Vintage Tees &amp; Hoodies</h4>
+          <div class="overflow-x-auto border border-stone rounded">
+            <table class="w-full text-left font-mono text-xs">
+              <thead class="bg-bone-dark border-b border-stone uppercase">
+                <tr><th class="p-2.5">Size</th><th class="p-2.5">Chest Width</th><th class="p-2.5">Body Length</th></tr>
+              </thead>
+              <tbody class="divide-y divide-stone/60">
+                <tr><td class="p-2.5 font-bold">S</td><td class="p-2.5">21.5" (55 cm)</td><td class="p-2.5">27.0" (69 cm)</td></tr>
+                <tr><td class="p-2.5 font-bold">M</td><td class="p-2.5">22.5" (57 cm)</td><td class="p-2.5">28.0" (71 cm)</td></tr>
+                <tr><td class="p-2.5 font-bold">L</td><td class="p-2.5">23.5" (60 cm)</td><td class="p-2.5">29.0" (74 cm)</td></tr>
+                <tr><td class="p-2.5 font-bold">XL</td><td class="p-2.5">24.8" (63 cm)</td><td class="p-2.5">30.0" (76 cm)</td></tr>
+                <tr><td class="p-2.5 font-bold">XXL</td><td class="p-2.5">26.0" (66 cm)</td><td class="p-2.5">31.0" (79 cm)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs font-bold uppercase text-amber mb-2">Varsity Jackets &amp; Utility Vests</h4>
+          <div class="overflow-x-auto border border-stone rounded">
+            <table class="w-full text-left font-mono text-xs">
+              <thead class="bg-bone-dark border-b border-stone uppercase">
+                <tr><th class="p-2.5">Size</th><th class="p-2.5">Chest Width</th><th class="p-2.5">Body Length</th></tr>
+              </thead>
+              <tbody class="divide-y divide-stone/60">
+                <tr><td class="p-2.5 font-bold">S</td><td class="p-2.5">22.0" (56 cm)</td><td class="p-2.5">26.0" (66 cm)</td></tr>
+                <tr><td class="p-2.5 font-bold">M</td><td class="p-2.5">23.2" (59 cm)</td><td class="p-2.5">27.0" (69 cm)</td></tr>
+                <tr><td class="p-2.5 font-bold">L</td><td class="p-2.5">24.4" (62 cm)</td><td class="p-2.5">28.0" (71 cm)</td></tr>
+                <tr><td class="p-2.5 font-bold">XL</td><td class="p-2.5">25.6" (65 cm)</td><td class="p-2.5">29.0" (74 cm)</td></tr>
+                <tr><td class="p-2.5 font-bold">XXL</td><td class="p-2.5">26.8" (68 cm)</td><td class="p-2.5">30.0" (76 cm)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESET CONFIRMATION MODAL -->
+  <div id="reset-confirm-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-ink/75 backdrop-blur-sm">
+    <div class="bg-bone border border-stone rounded-lg max-w-sm w-full p-6 shadow-2xl text-center space-y-4">
+      <h3 class="font-display font-bold text-2xl uppercase">Confirm Store Reset</h3>
+      <p class="font-mono text-xs text-ink/75">Restore the original 8 SALONE ARCHIVE™ products and default brand text?</p>
+      <div class="flex gap-3 pt-2">
+        <button onclick="closeResetConfirmModal()" class="flex-1 border border-stone hover:border-ink py-2.5 rounded font-mono text-xs uppercase cursor-pointer">Cancel</button>
+        <button onclick="performStoreReset()" class="flex-1 bg-red-800 hover:bg-ink text-bone py-2.5 rounded font-mono text-xs uppercase cursor-pointer">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER SHOPPING BAG & CHECKOUT DRAWER -->
+  <div id="cart-overlay" class="fixed inset-0 z-50 hidden bg-ink/60 backdrop-blur-xs">
+    <div class="fixed right-0 top-0 h-full w-full max-w-md bg-bone border-l border-stone shadow-2xl flex flex-col">
+
+      <!-- Drawer Header -->
+      <div class="p-5 border-b border-stone">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="font-display font-bold text-xl uppercase tracking-wide">Your Archive Bag</h3>
+            <p class="font-mono text-[11px] text-ink/60">USD ($) • 4–8 Business Days Delivery</p>
+          </div>
+          <button id="close-cart-btn" class="w-9 h-9 rounded-full border border-stone flex items-center justify-center hover:bg-ink hover:text-bone transition-colors cursor-pointer">✕</button>
+        </div>
+
+        <div class="mt-4 bg-bone-dark p-3 rounded border border-stone/70">
+          <p id="shipping-msg" class="font-mono text-[11px] text-ink">
+            Add <span class="font-bold">$200 USD</span> more for Free Express Shipping.
+          </p>
+          <div class="w-full h-1.5 bg-stone rounded-full mt-2 overflow-hidden">
+            <div id="shipping-bar" class="h-full bg-forest transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scrollable Cart Items + Inline Checkout Form -->
+      <div id="cart-body-scroll" class="flex-1 overflow-y-auto p-5 space-y-4">
+        <div id="cart-items-container" class="space-y-3"></div>
+
+        <!-- Inline Checkout View (Hidden when cart empty or in success state) -->
+        <div id="cart-checkout-section" class="hidden pt-4 border-t border-stone space-y-3">
+          <h4 class="font-display font-bold text-lg uppercase text-forest">Express Checkout</h4>
+          <form id="drawer-checkout-form" class="space-y-3">
+            <input type="text" id="co-name" required placeholder="Full Name" class="w-full bg-bone border border-stone rounded px-3 py-2 text-xs font-mono focus:outline-none focus:border-ink" />
+            <input type="email" id="co-email" required placeholder="Email Address (for order receipt)" class="w-full bg-bone border border-stone rounded px-3 py-2 text-xs font-mono focus:outline-none focus:border-ink" />
+            
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-ink/70 mb-1">Shipping Destination (Africa &amp; International)</label>
+              <select id="co-country" required class="w-full bg-bone border border-stone rounded px-3 py-2 text-xs font-mono focus:outline-none focus:border-ink">
+                <optgroup label="Africa (4–8 Business Days)">
+                  <option value="Sierra Leone">Sierra Leone</option>
+                  <option value="Nigeria">Nigeria</option>
+                  <option value="Ghana">Ghana</option>
+                  <option value="South Africa">South Africa</option>
+                  <option value="Kenya">Kenya</option>
+                  <option value="Senegal">Senegal</option>
+                  <option value="Egypt">Egypt</option>
+                </optgroup>
+                <optgroup label="International (4–8 Business Days)">
+                  <option value="United Arab Emirates">United Arab Emirates (UAE)</option>
+                  <option value="United Kingdom">United Kingdom (UK)</option>
+                  <option value="United States">United States (USA)</option>
+                  <option value="Canada">Canada</option>
+                  <option value="Europe (EU)">Europe (EU)</option>
+                  <option value="Rest of World">Other International</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <input type="text" id="co-address" required placeholder="Street Address / City" class="w-full bg-bone border border-stone rounded px-3 py-2 text-xs font-mono focus:outline-none focus:border-ink" />
+
+            <!-- Payment Method Selector -->
+            <div>
+              <label class="block font-mono text-[10px] uppercase text-ink/70 mb-1.5">Payment Method</label>
+              <div class="space-y-1.5 font-mono text-xs">
+                <label class="flex items-center gap-2.5 p-2.5 border border-stone rounded bg-bone-dark/40 cursor-pointer hover:border-ink">
+                  <input type="radio" name="payment-method" value="Cash on Delivery (COD)" checked class="accent-forest" />
+                  <span>Cash on Delivery (COD)</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 border border-stone rounded bg-bone-dark/40 cursor-pointer hover:border-ink">
+                  <input type="radio" name="payment-method" value="Apple Pay" class="accent-forest" />
+                  <span>Apple Pay</span>
+                </label>
+                <label class="flex items-center gap-2.5 p-2.5 border border-stone rounded bg-bone-dark/40 cursor-pointer hover:border-ink">
+                  <input type="radio" name="payment-method" value="Card Payment (Visa / Mastercard)" class="accent-forest" />
+                  <span>Card Payment (Visa / Mastercard)</span>
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full bg-forest hover:bg-ink text-bone font-mono text-xs uppercase tracking-widest py-3.5 rounded transition-colors cursor-pointer">
+              Place Order &amp; Confirm
+            </button>
+          </form>
+        </div>
+
+        <!-- Order Confirmation Receipt -->
+        <div id="cart-success-section" class="hidden text-center py-6 space-y-3">
+          <div class="w-12 h-12 rounded-full bg-forest text-bone mx-auto flex items-center justify-center font-bold text-xl">✓</div>
+          <span id="order-receipt-number" class="font-mono text-[11px] uppercase tracking-widest text-amber font-bold">ORDER #SA-0000</span>
+          <h4 class="font-display font-bold text-2xl uppercase">Order Confirmed</h4>
+          <p id="order-receipt-details" class="font-mono text-xs text-ink/75 leading-relaxed"></p>
+          <div class="p-3 bg-bone-dark border border-stone rounded font-mono text-[11px] text-ink/80">
+            Estimated Delivery: <strong>4–8 Business Days</strong><br/>
+            Returns: Same-day / 4–8 business day window.<br/>
+            Support: support@salesarchive.com
+          </div>
+          <button onclick="resetAfterOrder()" class="mt-2 w-full bg-ink text-bone font-mono text-xs uppercase py-3 rounded cursor-pointer">
+            Continue Shopping
+          </button>
+        </div>
+      </div>
+
+      <!-- Drawer Footer Subtotal -->
+      <div id="cart-footer" class="p-5 border-t border-stone bg-bone-dark/60">
+        <div class="flex items-center justify-between font-mono text-xs mb-1">
+          <span class="text-ink/70 uppercase">Subtotal (USD)</span>
+          <span id="cart-subtotal" class="font-bold text-base text-ink">$0.00 USD</span>
+        </div>
+        <p class="font-mono text-[10px] text-ink/60 mb-3">International &amp; Africa-wide delivery: 4–8 business days.</p>
+        <button id="toggle-checkout-btn" onclick="showDrawerCheckout()" disabled class="w-full bg-ink disabled:bg-stone disabled:text-ink/40 hover:bg-forest text-bone font-mono text-xs uppercase tracking-widest py-3.5 rounded transition-colors cursor-pointer disabled:cursor-not-allowed">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] hidden bg-ink text-bone border border-amber/60 px-5 py-3 rounded shadow-xl font-mono text-xs uppercase tracking-wider text-center">
+    Saved
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'salone_archive_official_v3';
+    const CATEGORIES = ['All', 'Vintage Tees', 'Hoodies', 'Varsity Jackets', 'Vests', 'Hats', 'Socks'];
+
+    const DEFAULT_BRAND = {
+      name: 'SALONE ARCHIVE™',
+      sub: 'salonearchive.com',
+      ticker: 'INTERNATIONAL & AFRICA-WIDE SHIPPING — 4–8 BUSINESS DAYS DELIVERY • FREE SHIPPING OVER $200 USD • CASH ON DELIVERY, APPLE PAY & CARD ACCEPTED',
+      tagline: 'Launching heavy-milled Vintage Tees, 480 GSM Hoodies, Varsity Jackets, Utility Vests, Hats, and Ribbed Socks. Crafted for heritage collectors with 4–8 business days delivery across Africa & worldwide.',
+      overview: '“SALONE ARCHIVE™ bridges archival 1990s streetwear silhouettes with timeless heritage craft. Every piece is stamped with a unique serial code, cut in a relaxed boxy fit (S–XXL), and delivered worldwide in 4–8 business days.”',
+      noteCraft: '280 GSM Heavy Cotton tees, 480 GSM French Terry hoodies, 24oz Melton wool varsity jackets, and 14oz duck canvas vests. Enzyme-washed for authentic vintage handfeel.',
+      noteShipping: '4–8 business days delivery across Africa & International destinations. Free express shipping over $200 USD. Same-day / 4–8 business day return window period.',
+      noteCare: 'Boxy vintage proportions available in sizes S, M, L, XL, and XXL. Wash cold inside-out and hang dry to preserve distressed prints and heavyweight jersey structure.'
+    };
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'arc-001',
+        code: 'ARC-001',
+        name: 'Heavyweight Boxy Vintage Tee',
+        category: 'Vintage Tees',
+        price: 55,
+        colorway: 'Washed Charcoal',
+        fabric: '280 GSM Heavy Cotton',
+        notes: 'Sun-faded charcoal pigment dye with thick ribbed collar and archival chest wordmark. Relaxed boxy fit.',
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        badge: 'Drop 01',
+        svgType: 'tee-charcoal',
+        image: ''
+      },
+      {
+        id: 'arc-002',
+        code: 'ARC-002',
+        name: 'Heritage Crest Distressed Tee',
+        category: 'Vintage Tees',
+        price: 58,
+        colorway: 'Warm Bone',
+        fabric: '280 GSM Enzyme-Washed Jersey',
+        notes: 'Cracked plastisol Heritage Crest emblem in forest green and antique gold ink on vintage raw bone cotton.',
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        badge: 'Archive Print',
+        svgType: 'tee-bone',
+        image: ''
+      },
+      {
+        id: 'arc-003',
+        code: 'ARC-003',
+        name: 'Archive Boxy Hoodie',
+        category: 'Hoodies',
+        price: 125,
+        colorway: 'Deep Forest Green',
+        fabric: '480 GSM French Terry',
+        notes: 'Heavyweight loopback fleece with double-lined hood, dropped shoulders, and tonal vintage embroidery.',
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        badge: '480 GSM',
+        svgType: 'hoodie-forest',
+        image: ''
+      },
+      {
+        id: 'arc-004',
+        code: 'ARC-004',
+        name: 'Salone Crest Varsity Jacket',
+        category: 'Varsity Jackets',
+        price: 260,
+        colorway: 'Forest Wool / Aged Cream',
+        fabric: '24oz Melton Wool & Leather Sleeves',
+        notes: 'Flagship Drop 01 outerwear piece with chenille crest patch, quilted satin lining, and antique gold snaps.',
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        badge: 'Flagship',
+        svgType: 'varsity',
+        image: ''
+      },
+      {
+        id: 'arc-005',
+        code: 'ARC-005',
+        name: 'Utility Canvas Archive Vest',
+        category: 'Vests',
+        price: 145,
+        colorway: 'Washed Olive',
+        fabric: '14oz Duck Canvas',
+        notes: 'Onion-quilted lining with four bellows utility pockets, brass zipper, and woven SALONE ARCHIVE™ patch.',
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        badge: 'Workwear',
+        svgType: 'vest-olive',
+        image: ''
+      },
+      {
+        id: 'arc-006',
+        code: 'ARC-006',
+        name: 'Washed 6-Panel Heritage Hat',
+        category: 'Hats',
+        price: 42,
+        colorway: 'Sun-Bleached Navy',
+        fabric: 'Brushed Cotton Twill',
+        notes: 'Unstructured low-profile crown with antique brass strap buckle and embroidered heritage script.',
+        sizes: ['One Size'],
+        badge: 'Headwear',
+        svgType: 'hat-navy',
+        image: ''
+      },
+      {
+        id: 'arc-007',
+        code: 'ARC-007',
+        name: 'Corduroy Archive Cap',
+        category: 'Hats',
+        price: 45,
+        colorway: 'Espresso / Gold',
+        fabric: '8-Wale Vintage Corduroy',
+        notes: 'Structured 5-panel retro silhouette featuring 3D antique gold chainstitch lettering.',
+        sizes: ['One Size'],
+        badge: 'Core',
+        svgType: 'hat-corduroy',
+        image: ''
+      },
+      {
+        id: 'arc-008',
+        code: 'ARC-008',
+        name: 'Ribbed Crew Socks 3-Pack',
+        category: 'Socks',
+        price: 28,
+        colorway: 'Bone / Forest / Gold',
+        fabric: '85% Combed Cotton, 15% Elastane',
+        notes: 'Cushioned athletic footbed with jacquard heritage stripes and archival underfoot stamp.',
+        sizes: ['One Size'],
+        badge: '3-Pack',
+        svgType: 'socks',
+        image: ''
+      }
+    ];
+
+    function renderGarmentSVG(type) {
+      switch (type) {
+        case 'tee-charcoal':
+          return `<svg viewBox="0 0 240 220" class="w-44 h-44 drop-shadow-sm"><path d="M72 44 L34 74 L52 102 L72 88 L72 184 L168 184 L168 88 L188 102 L206 74 L168 44 L144 44 Q120 60 96 44 Z" fill="#2A2A2A" stroke="#121212" stroke-width="2"/><path d="M96 44 Q120 62 144 44" fill="none" stroke="#181818" stroke-width="4"/><text x="120" y="96" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="13" letter-spacing="2" fill="#F5F2EB">SALONE ARCHIVE</text><text x="120" y="112" text-anchor="middle" font-family="Space Mono, monospace" font-size="8" fill="#B8860B">ARC-001 • 280 GSM</text></svg>`;
+        case 'tee-bone':
+          return `<svg viewBox="0 0 240 220" class="w-44 h-44 drop-shadow-sm"><path d="M72 44 L34 74 L52 102 L72 88 L72 184 L168 184 L168 88 L188 102 L206 74 L168 44 L144 44 Q120 60 96 44 Z" fill="#EFECE4" stroke="#121212" stroke-width="2"/><circle cx="120" cy="105" r="24" fill="none" stroke="#1E3F20" stroke-width="1.5" stroke-dasharray="3 2"/><ellipse cx="120" cy="94" rx="16" ry="8" fill="#1E3F20"/><path d="M120 120 L120 100" stroke="#1E3F20" stroke-width="2.5"/><text x="120" y="142" text-anchor="middle" font-family="Oswald, sans-serif" font-size="10" letter-spacing="1.5" fill="#121212">SALONE ARCHIVE™</text></svg>`;
+        case 'hoodie-forest':
+          return `<svg viewBox="0 0 240 220" class="w-44 h-44 drop-shadow-sm"><path d="M68 54 L32 104 L46 164 L66 160 L68 104 L68 178 L172 178 L172 104 L174 160 L194 164 L208 104 L172 54 Z" fill="#1E3F20" stroke="#121212" stroke-width="2"/><path d="M88 54 Q120 22 152 54 Q142 74 120 74 Q98 74 88 54 Z" fill="#173219" stroke="#121212" stroke-width="2"/><path d="M86 134 L154 134 L160 170 L80 170 Z" fill="#19361B" stroke="#121212" stroke-width="1.5"/><text x="120" y="106" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="15" letter-spacing="2" fill="#F5F2EB">SALONE</text><text x="120" y="119" text-anchor="middle" font-family="Space Mono, monospace" font-size="7" fill="#B8860B">480 GSM ARCHIVE</text></svg>`;
+        case 'varsity':
+          return `<svg viewBox="0 0 260 220" class="w-48 h-48 drop-shadow-sm"><path d="M68 48 L30 92 L46 168 L66 164 L62 104 L76 82 Z" fill="#EFE8D8" stroke="#121212" stroke-width="2"/><path d="M192 48 L230 92 L214 168 L194 164 L198 104 L184 82 Z" fill="#EFE8D8" stroke="#121212" stroke-width="2"/><path d="M72 44 L188 44 L194 176 L66 176 Z" fill="#1E3F20" stroke="#121212" stroke-width="2"/><line x1="130" y1="50" x2="130" y2="176" stroke="#121212" stroke-width="2"/><circle cx="102" cy="88" r="16" fill="#F5F2EB" stroke="#B8860B" stroke-width="2.5"/><text x="102" y="95" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="19" fill="#1E3F20">S</text><rect x="66" y="168" width="128" height="10" fill="#121212"/><line x1="66" y1="173" x2="194" y2="173" stroke="#B8860B" stroke-width="2"/></svg>`;
+        case 'vest-olive':
+          return `<svg viewBox="0 0 240 220" class="w-44 h-44 drop-shadow-sm"><path d="M76 42 L98 42 Q120 68 142 42 L164 42 L176 92 L172 180 L68 180 L64 92 Z" fill="#5B6348" stroke="#121212" stroke-width="2"/><line x1="120" y1="56" x2="120" y2="180" stroke="#121212" stroke-width="2"/><rect x="78" y="92" width="32" height="28" rx="2" fill="#4E553D" stroke="#121212" stroke-width="1.5"/><rect x="130" y="92" width="32" height="28" rx="2" fill="#4E553D" stroke="#121212" stroke-width="1.5"/><rect x="76" y="130" width="34" height="36" rx="2" fill="#4E553D" stroke="#121212" stroke-width="1.5"/><rect x="130" y="130" width="34" height="36" rx="2" fill="#4E553D" stroke="#121212" stroke-width="1.5"/></svg>`;
+        case 'hat-corduroy':
+          return `<svg viewBox="0 0 240 220" class="w-44 h-44 drop-shadow-sm"><path d="M58 130 C58 76 182 76 182 130 Z" fill="#4A3222" stroke="#121212" stroke-width="2"/><path d="M46 130 Q120 144 194 130 Q176 150 120 150 Q64 150 46 130 Z" fill="#3B2619" stroke="#121212" stroke-width="2"/><text x="120" y="114" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="14" letter-spacing="1.5" fill="#B8860B">SALONE</text></svg>`;
+        case 'hat-navy':
+          return `<svg viewBox="0 0 240 220" class="w-44 h-44 drop-shadow-sm"><path d="M60 132 C62 82 178 82 180 132 Z" fill="#2A3E52" stroke="#121212" stroke-width="2"/><path d="M44 132 Q120 148 196 132 Q174 154 120 154 Q66 154 44 132 Z" fill="#213142" stroke="#121212" stroke-width="2"/><text x="120" y="116" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-size="14" fill="#F5F2EB">Salone Archive</text></svg>`;
+        case 'socks':
+          return `<svg viewBox="0 0 240 220" class="w-44 h-44 drop-shadow-sm"><path d="M108 42 L144 42 L144 124 Q144 146 168 154 Q182 160 174 174 Q166 184 144 174 L112 156 Q104 148 108 128 Z" fill="#E5DFD2" stroke="#121212" stroke-width="2"/><path d="M84 52 L120 52 L120 134 Q120 156 144 164 Q158 170 150 184 Q142 194 120 184 L88 166 Q80 158 84 138 Z" fill="#F5F2EB" stroke="#121212" stroke-width="2"/><rect x="84" y="64" width="36" height="5" fill="#1E3F20"/><rect x="84" y="73" width="36" height="4" fill="#B8860B"/><rect x="84" y="81" width="36" height="5" fill="#1E3F20"/><text x="102" y="106" text-anchor="middle" font-family="Oswald, sans-serif" font-size="8" letter-spacing="1" fill="#121212">SALONE</text></svg>`;
+        default:
+          return `<svg viewBox="0 0 240 220" class="w-44 h-44"><rect x="65" y="45" width="110" height="130" rx="4" fill="#EFECE4" stroke="#121212" stroke-width="2"/><text x="120" y="108" text-anchor="middle" font-family="Oswald, sans-serif" font-size="14" fill="#1E3F20">SALONE</text><text x="120" y="124" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" fill="#121212">ARCHIVE™</text></svg>`;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]);
+    }
+
+    function renderProductMedia(product, imgClass = 'w-full h-full object-cover rounded') {
+      if (product.image && product.image.trim() !== '') {
+        return `<img src="${product.image}" alt="${escapeHtml(product.name)}" class="${imgClass}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <div class="hidden w-full h-full items-center justify-center">${renderGarmentSVG(product.svgType || 'default')}</div>`;
+      }
+      return renderGarmentSVG(product.svgType || 'default');
+    }
+
+    let state = {
+      brand: structuredClone(DEFAULT_BRAND),
+      products: structuredClone(DEFAULT_PRODUCTS),
+      category: 'All',
+      search: '',
+      sort: 'featured',
+      cart: []
+    };
+
+    function loadStore() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed.brand) state.brand = { ...DEFAULT_BRAND, ...parsed.brand };
+          if (Array.isArray(parsed.products) && parsed.products.length > 0) state.products = parsed.products;
+        }
+      } catch (e) {}
+    }
+
+    function saveStore() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ brand: state.brand, products: state.products }));
+      } catch (e) {
+        showToast('Storage full — use smaller product photos');
+      }
+    }
+
+    function renderBrandInfo() {
+      const b = state.brand;
+      document.title = `${b.name} — Vintage Streetwear | ${b.sub}`;
+      document.getElementById('nav-brand-name').textContent = b.name;
+      document.getElementById('nav-brand-sub').textContent = b.sub;
+      document.getElementById('hero-brand-title').textContent = b.name;
+      document.getElementById('footer-brand-name').textContent = b.name;
+      document.getElementById('hero-tagline').textContent = b.tagline;
+      document.getElementById('overview-story-text').textContent = b.overview;
+      document.getElementById('note-craft-text').textContent = b.noteCraft;
+      document.getElementById('note-shipping-text').textContent = b.noteShipping;
+      document.getElementById('note-care-text').textContent = b.noteCare;
+
+      document.getElementById('ticker-content').innerHTML = Array(4).fill(`<span class="mx-6">${escapeHtml(b.ticker)}</span>`).join('');
+
+      const featured = state.products.find(p => p.id === 'arc-004') || state.products[0];
+      if (featured) {
+        document.getElementById('hero-specimen-code').textContent = `SPECIMEN: ${featured.code}`;
+        document.getElementById('hero-count-label').textContent = `${state.products.length} PIECES // USD`;
+        document.getElementById('hero-featured-card').innerHTML = `
+          <div class="flex justify-between items-start mb-3">
+            <span class="font-mono text-[10px] px-2 py-0.5 bg-ink text-bone uppercase">${escapeHtml(featured.badge || 'Featured')}</span>
+            <span class="font-mono text-xs font-bold text-forest">$${Number(featured.price).toFixed(0)} USD</span>
+          </div>
+          <div onclick="openProductModal('${featured.id}')" class="cursor-pointer w-full h-56 sm:h-64 flex items-center justify-center bg-[#EBE6DA] rounded border border-stone/60 relative overflow-hidden">
+            ${renderProductMedia(featured, 'w-full h-full object-cover')}
+            <span class="absolute bottom-2 right-2 font-mono text-[9px] bg-bone/85 px-1.5 py-0.5 rounded text-ink/75 uppercase">${escapeHtml(featured.fabric)}</span>
+          </div>
+          <div class="mt-4 flex items-center justify-between gap-2">
+            <div>
+              <h2 class="font-display uppercase text-lg tracking-wide leading-tight">${escapeHtml(featured.name)}</h2>
+              <p class="font-mono text-[11px] text-ink/60">${escapeHtml(featured.code)} • Sizes S–XXL</p>
+            </div>
+            <button onclick="openProductModal('${featured.id}')" class="text-xs font-mono uppercase underline hover:text-forest whitespace-nowrap cursor-pointer">Inspect &rarr;</button>
+          </div>`;
+      }
+    }
+
+    function renderCategoryFilters() {
+      const container = document.getElementById('category-filters');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const count = cat === 'All' ? state.products.length : state.products.filter(p => p.category === cat).length;
+        const active = state.category === cat;
+        return `<button onclick="filterByCategory('${cat}')" class="font-mono text-xs uppercase tracking-wider px-4 py-2 rounded border whitespace-nowrap cursor-pointer transition-colors ${active ? 'bg-ink text-bone border-ink' : 'bg-transparent text-ink border-stone hover:border-ink'}">${cat === 'All' ? `All (${count})` : `${cat} (${count})`}</button>`;
+      }).join('');
+    }
+
+    function renderCatalog() {
+      renderCategoryFilters();
+      const grid = document.getElementById('product-grid');
+      const empty = document.getElementById('empty-state');
+
+      let filtered = state.products.filter(p => {
+        const matchesCat = state.category === 'All' || p.category === state.category;
+        const q = state.search.toLowerCase().trim();
+        const matchesSearch = !q || (p.name || '').toLowerCase().includes(q) || (p.code || '').toLowerCase().includes(q) || (p.category || '').toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      if (state.sort === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+      else if (state.sort === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(product => `
+        <article class="group bg-bone border border-stone hover:border-ink rounded-lg overflow-hidden flex flex-col justify-between transition-all duration-300 shadow-2xs hover:shadow-md">
+          <div>
+            <div class="px-4 py-2.5 border-b border-stone/70 flex items-center justify-between font-mono text-[10px] text-ink/65">
+              <span>${escapeHtml(product.code)}</span>
+              <span class="px-2 py-0.5 bg-bone-dark border border-stone rounded text-ink uppercase">${escapeHtml(product.badge || 'Archive')}</span>
+            </div>
+            <div onclick="openProductModal('${product.id}')" class="cursor-pointer bg-[#ECE7DA]/80 h-60 flex items-center justify-center relative overflow-hidden">
+              ${renderProductMedia(product, 'w-full h-full object-cover transition-transform duration-500 group-hover:scale-105')}
+              <span class="opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-3 bg-ink text-bone font-mono text-[10px] uppercase tracking-wider px-3 py-1.5 rounded">Quick View</span>
+            </div>
+            <div class="p-4">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-forest">${escapeHtml(product.category)}</div>
+              <h3 onclick="openProductModal('${product.id}')" class="cursor-pointer font-display font-bold text-lg uppercase tracking-tight mt-1 group-hover:text-forest transition-colors leading-snug">${escapeHtml(product.name)}</h3>
+              <p class="font-mono text-[11px] text-ink/60 mt-1">${escapeHtml(product.fabric || '')}</p>
+            </div>
+          </div>
+          <div class="px-4 pb-4 pt-2 flex items-center justify-between border-t border-stone/50">
+            <span class="font-mono font-bold text-sm text-ink">$${Number(product.price).toFixed(0)} USD</span>
+            <button onclick="quickAdd('${product.id}')" class="bg-ink hover:bg-forest text-bone font-mono text-[11px] uppercase tracking-wider px-3.5 py-2 rounded transition-colors cursor-pointer">+ Add</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterByCategory(cat) { state.category = cat; renderCatalog(); }
+    function resetFilters() {
+      state.search = '';
+      document.getElementById('search-input').value = '';
+      state.sort = 'featured';
+      document.getElementById('sort-select').value = 'featured';
+      filterByCategory('All');
+    }
+
+    document.getElementById('search-input').addEventListener('input', (e) => { state.search = e.target.value; renderCatalog(); });
+    document.getElementById('header-search-input').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      document.getElementById('search-input').value = e.target.value;
+      renderCatalog();
+    });
+    document.getElementById('sort-select').addEventListener('change', (e) => { state.sort = e.target.value; renderCatalog(); });
+    document.getElementById('toggle-search-btn').addEventListener('click', () => {
+      const bar = document.getElementById('header-search-bar');
+      bar.classList.toggle('hidden');
+      if (!bar.classList.contains('hidden')) document.getElementById('header-search-input').focus();
+    });
+
+    function closeMobileMenu() { document.getElementById('mobile-menu').classList.add('hidden'); }
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => document.getElementById('mobile-menu').classList.toggle('hidden'));
+
+    // Size Guide Modal
+    function openSizeGuideModal() {
+      const m = document.getElementById('size-guide-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeSizeGuideModal() {
+      const m = document.getElementById('size-guide-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    // Admin Mode Drawer
+    const adminOverlay = document.getElementById('admin-overlay');
+    let currentUploadedBase64 = '';
+
+    function openAdminDrawer(tab = 'products') {
+      adminOverlay.classList.remove('hidden');
+      if (tab === 'add') { switchAdminTab('products'); openProductForm(); }
+      else switchAdminTab(tab);
+      renderAdminProductsList();
+      populateBrandForm();
+    }
+    function closeAdminDrawer() { adminOverlay.classList.add('hidden'); }
+    document.getElementById('open-admin-btn').addEventListener('click', () => openAdminDrawer('products'));
+    document.getElementById('close-admin-btn').addEventListener('click', closeAdminDrawer);
+    adminOverlay.addEventListener('click', (e) => { if (e.target === adminOverlay) closeAdminDrawer(); });
+
+    function switchAdminTab(tabName) {
+      document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`admin-tab-${tabName}`).classList.remove('hidden');
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        const active = btn.dataset.adminTab === tabName;
+        btn.classList.toggle('border-forest', active);
+        btn.classList.toggle('text-forest', active);
+        btn.classList.toggle('font-bold', active);
+        btn.classList.toggle('border-transparent', !active);
+        btn.classList.toggle('text-ink/60', !active);
+      });
+    }
+    document.querySelectorAll('.admin-tab-btn').forEach(btn => btn.addEventListener('click', () => switchAdminTab(btn.dataset.adminTab)));
+
+    function renderAdminProductsList() {
+      document.getElementById('admin-product-count').textContent = state.products.length;
+      document.getElementById('admin-products-list').innerHTML = state.products.map(p => `
+        <div class="flex items-center gap-3.5 bg-bone border border-stone rounded-lg p-3">
+          <div class="w-16 h-16 bg-[#ECE7DA] rounded border border-stone/60 flex items-center justify-center shrink-0 overflow-hidden p-0.5">
+            ${renderProductMedia(p, 'w-full h-full object-cover')}
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-mono text-[10px] text-forest uppercase truncate">${escapeHtml(p.code)} • ${escapeHtml(p.category)}</div>
+            <h5 class="font-display font-bold text-base uppercase truncate">${escapeHtml(p.name)}</h5>
+            <div class="font-mono text-xs font-bold text-ink">$${Number(p.price).toFixed(0)} USD</div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2 shrink-0">
+            <button onclick="openProductForm('${p.id}')" class="border border-ink hover:bg-ink hover:text-bone font-mono text-[10px] uppercase px-3 py-1.5 rounded cursor-pointer">Edit</button>
+            <button onclick="deleteProduct('${p.id}')" class="border border-red-300 text-red-700 hover:bg-red-700 hover:text-bone font-mono text-[10px] uppercase px-3 py-1.5 rounded cursor-pointer">Delete</button>
+          </div>
+        </div>`).join('');
+    }
+
+    function openProductForm(productId = null) {
+      const container = document.getElementById('admin-product-form-container');
+      document.getElementById('admin-product-form').reset();
+      currentUploadedBase64 = '';
+      document.getElementById('pf-image-file').value = '';
+      document.getElementById('pf-clear-img-btn').classList.add('hidden');
+      document.getElementById('pf-image-preview').innerHTML = `<span class="font-mono text-[10px] text-ink/40 uppercase text-center px-2">No photo uploaded</span>`;
+
+      if (productId) {
+        const p = state.products.find(x => x.id === productId);
+        if (!p) return;
+        document.getElementById('product-form-title').textContent = `Edit: ${p.name}`;
+        document.getElementById('pf-id').value = p.id;
+        document.getElementById('pf-name').value = p.name || '';
+        document.getElementById('pf-price').value = p.price || 0;
+        document.getElementById('pf-category').value = p.category || 'Vintage Tees';
+        document.getElementById('pf-code').value = p.code || '';
+        document.getElementById('pf-fabric').value = p.fabric || '';
+        document.getElementById('pf-colorway').value = p.colorway || '';
+        document.getElementById('pf-badge').value = p.badge || '';
+        document.getElementById('pf-sizes').value = Array.isArray(p.sizes) ? p.sizes.join(', ') : 'S, M, L, XL, XXL';
+        document.getElementById('pf-notes').value = p.notes || '';
+        if (p.image) {
+          currentUploadedBase64 = p.image;
+          document.getElementById('pf-image-url').value = p.image.startsWith('data:') ? '' : p.image;
+          document.getElementById('pf-image-preview').innerHTML = `<img src="${p.image}" class="w-full h-full object-cover rounded" />`;
+          document.getElementById('pf-clear-img-btn').classList.remove('hidden');
+        }
+      } else {
+        document.getElementById('product-form-title').textContent = 'Add New Product';
+        document.getElementById('pf-id').value = '';
+        document.getElementById('pf-code').value = `ARC-${String(state.products.length + 1).padStart(3, '0')}`;
+        document.getElementById('pf-sizes').value = 'S, M, L, XL, XXL';
+        document.getElementById('pf-badge').value = 'New Drop';
+      }
+      container.classList.remove('hidden');
+      container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    function closeProductForm() { document.getElementById('admin-product-form-container').classList.add('hidden'); }
+
+    document.getElementById('pf-image-file').addEventListener('change', (e) => {
+      const file = e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        currentUploadedBase64 = ev.target.result;
+        document.getElementById('pf-image-preview').innerHTML = `<img src="${currentUploadedBase64}" class="w-full h-full object-cover rounded" />`;
+        document.getElementById('pf-clear-img-btn').classList.remove('hidden');
+        document.getElementById('pf-image-url').value = '';
+      };
+      reader.readAsDataURL(file);
+    });
+    document.getElementById('pf-image-url').addEventListener('input', (e) => {
+      const url = e.target.value.trim();
+      if (url) {
+        currentUploadedBase64 = url;
+        document.getElementById('pf-image-preview').innerHTML = `<img src="${url}" class="w-full h-full object-cover rounded" />`;
+        document.getElementById('pf-clear-img-btn').classList.remove('hidden');
+      }
+    });
+    function clearFormImage() {
+      currentUploadedBase64 = '';
+      document.getElementById('pf-image-file').value = '';
+      document.getElementById('pf-image-url').value = '';
+      document.getElementById('pf-clear-img-btn').classList.add('hidden');
+      document.getElementById('pf-image-preview').innerHTML = `<span class="font-mono text-[10px] text-ink/40 uppercase text-center px-2">No photo uploaded</span>`;
+    }
+
+    document.getElementById('admin-product-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('pf-id').value;
+      const sizes = document.getElementById('pf-sizes').value.split(',').map(s => s.trim()).filter(Boolean);
+      const data = {
+        id: id || `arc-${Date.now()}`,
+        name: document.getElementById('pf-name').value.trim(),
+        price: parseFloat(document.getElementById('pf-price').value) || 0,
+        category: document.getElementById('pf-category').value,
+        code: document.getElementById('pf-code').value.trim() || 'ARC-NEW',
+        fabric: document.getElementById('pf-fabric').value.trim() || 'Heavyweight Cotton',
+        colorway: document.getElementById('pf-colorway').value.trim() || 'Archive',
+        badge: document.getElementById('pf-badge').value.trim() || 'Drop 01',
+        sizes: sizes.length ? sizes : ['S', 'M', 'L', 'XL', 'XXL'],
+        notes: document.getElementById('pf-notes').value.trim(),
+        image: currentUploadedBase64 || ''
+      };
+      if (id) {
+        const idx = state.products.findIndex(p => p.id === id);
+        if (idx !== -1) { data.svgType = state.products[idx].svgType || 'default'; state.products[idx] = data; }
+        showToast('Product updated');
+      } else {
+        data.svgType = 'default';
+        state.products.unshift(data);
+        showToast('Product added to catalog');
+      }
+      saveStore(); renderCatalog(); renderBrandInfo(); renderAdminProductsList(); closeProductForm();
+    });
+
+    function deleteProduct(id) {
+      state.products = state.products.filter(p => p.id !== id);
+      state.cart = state.cart.filter(i => i.id !== id);
+      saveStore(); renderCatalog(); renderBrandInfo(); renderAdminProductsList(); updateCartUI();
+      showToast('Product deleted');
+    }
+
+    function populateBrandForm() {
+      const b = state.brand;
+      document.getElementById('bf-name').value = b.name;
+      document.getElementById('bf-sub').value = b.sub;
+      document.getElementById('bf-ticker').value = b.ticker;
+      document.getElementById('bf-tagline').value = b.tagline;
+      document.getElementById('bf-overview').value = b.overview;
+      document.getElementById('bf-note-craft').value = b.noteCraft;
+      document.getElementById('bf-note-shipping').value = b.noteShipping;
+      document.getElementById('bf-note-care').value = b.noteCare;
+    }
+
+    document.getElementById('admin-brand-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.brand = {
+        name: document.getElementById('bf-name').value.trim() || DEFAULT_BRAND.name,
+        sub: document.getElementById('bf-sub').value.trim() || DEFAULT_BRAND.sub,
+        ticker: document.getElementById('bf-ticker').value.trim() || DEFAULT_BRAND.ticker,
+        tagline: document.getElementById('bf-tagline').value.trim(),
+        overview: document.getElementById('bf-overview').value.trim(),
+        noteCraft: document.getElementById('bf-note-craft').value.trim(),
+        noteShipping: document.getElementById('bf-note-shipping').value.trim(),
+        noteCare: document.getElementById('bf-note-care').value.trim()
+      };
+      saveStore(); renderBrandInfo(); showToast('Brand info updated live!');
+    });
+
+    function exportStoreJSON() {
+      const blob = new Blob([JSON.stringify({ brand: state.brand, products: state.products }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = `salone-archive-backup.json`; a.click();
+      URL.revokeObjectURL(url); showToast('Backup JSON exported');
+    }
+    function importStoreJSON(event) {
+      const file = event.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed.brand) state.brand = { ...DEFAULT_BRAND, ...parsed.brand };
+          if (Array.isArray(parsed.products)) state.products = parsed.products;
+          saveStore(); renderBrandInfo(); renderCatalog(); renderAdminProductsList(); populateBrandForm();
+          showToast('Backup imported successfully!');
+        } catch (err) { showToast('Invalid JSON file'); }
+      };
+      reader.readAsText(file);
+    }
+
+    function openResetConfirmModal() { const m = document.getElementById('reset-confirm-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+    function closeResetConfirmModal() { const m = document.getElementById('reset-confirm-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function performStoreReset() {
+      localStorage.removeItem(STORAGE_KEY);
+      state.brand = structuredClone(DEFAULT_BRAND);
+      state.products = structuredClone(DEFAULT_PRODUCTS);
+      state.cart = [];
+      renderBrandInfo(); renderCatalog(); renderAdminProductsList(); populateBrandForm(); updateCartUI();
+      closeResetConfirmModal(); showToast('Store reset to defaults');
+    }
+
+    // Quick-View Modal & Cart Logic
+    let activeModalProduct = null, selectedModalSize = null, selectedModalQty = 1;
+    function openProductModal(id) {
+      const p = state.products.find(x => x.id === id); if (!p) return;
+      activeModalProduct = p;
+      selectedModalSize = p.sizes.includes('L') ? 'L' : p.sizes[0];
+      selectedModalQty = 1;
+      renderModalContent();
+      const m = document.getElementById('product-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function renderModalContent() {
+      const p = activeModalProduct;
+      document.getElementById('modal-body').innerHTML = `
+        <div class="bg-[#ECE7DA] p-6 sm:p-8 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-stone">
+          <div class="w-full flex justify-between font-mono text-[10px] text-ink/60 mb-4"><span>${escapeHtml(p.code)}</span><span>${escapeHtml(p.badge || 'Archive')}</span></div>
+          <div class="my-auto w-full h-64 flex items-center justify-center overflow-hidden rounded">${renderProductMedia(p, 'w-full h-full object-cover rounded')}</div>
+          <div class="w-full text-center font-mono text-[10px] text-ink/60 uppercase mt-4">${escapeHtml(p.fabric)}</div>
+        </div>
+        <div class="p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-[11px] uppercase tracking-wider text-forest">${escapeHtml(p.category)} • ${escapeHtml(p.colorway || '')}</span>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl uppercase mt-1 leading-tight">${escapeHtml(p.name)}</h3>
+            <div class="font-mono font-bold text-lg text-ink mt-2">$${Number(p.price).toFixed(2)} USD</div>
+            <p class="text-xs text-ink/80 leading-relaxed mt-3">${escapeHtml(p.notes || '')}</p>
+            <div class="mt-5">
+              <div class="flex justify-between font-mono text-[11px] uppercase mb-2">
+                <span>Select Size</span>
+                <button onclick="openSizeGuideModal()" class="underline text-forest cursor-pointer">Size Guide</button>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${p.sizes.map(sz => `<button onclick="selectedModalSize='${escapeHtml(sz)}';renderModalContent();" class="px-4 py-2 rounded font-mono text-xs uppercase border cursor-pointer ${selectedModalSize === sz ? 'bg-ink text-bone border-ink' : 'bg-bone text-ink border-stone hover:border-ink'}">${escapeHtml(sz)}</button>`).join('')}
+              </div>
+            </div>
+            <div class="mt-5">
+              <span class="block font-mono text-[11px] uppercase mb-2">Quantity</span>
+              <div class="inline-flex items-center border border-stone rounded">
+                <button onclick="selectedModalQty=Math.max(1,selectedModalQty-1);renderModalContent();" class="px-3.5 py-1.5 font-mono text-sm hover:bg-bone-dark cursor-pointer">−</button>
+                <span class="px-4 py-1.5 font-mono text-xs font-bold">${selectedModalQty}</span>
+                <button onclick="selectedModalQty+=1;renderModalContent();" class="px-3.5 py-1.5 font-mono text-sm hover:bg-bone-dark cursor-pointer">+</button>
+              </div>
+            </div>
+          </div>
+          <button onclick="addToCart('${p.id}',selectedModalSize,selectedModalQty);closeProductModal();openCartDrawer();" class="mt-6 w-full bg-forest hover:bg-ink text-bone font-mono text-xs uppercase tracking-widest py-4 rounded transition-colors cursor-pointer">
+            Add to Bag — $${(p.price * selectedModalQty).toFixed(0)} USD
+          </button>
+        </div>`;
+    }
+    function closeProductModal() { const m = document.getElementById('product-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+
+    function quickAdd(id) {
+      const p = state.products.find(x => x.id === id); if (!p) return;
+      addToCart(p.id, p.sizes.includes('L') ? 'L' : p.sizes[0], 1);
+    }
+    function addToCart(id, size, qty) {
+      const ex = state.cart.find(i => i.id === id && i.size === size);
+      if (ex) ex.qty += qty; else state.cart.push({ id, size, qty });
+      updateCartUI(); showToast('Added to Archive Bag');
+    }
+    function updateCartItemQty(idx, delta) {
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      updateCartUI();
+    }
+    function removeCartItem(idx) { state.cart.splice(idx, 1); updateCartUI(); }
+
+    function updateCartUI() {
+      const count = state.cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cart-badge').textContent = count;
+      const subtotal = state.cart.reduce((s, i) => {
+        const p = state.products.find(x => x.id === i.id); return s + (p ? p.price * i.qty : 0);
+      }, 0);
+      document.getElementById('cart-subtotal').textContent = `$${subtotal.toFixed(2)} USD`;
+      document.getElementById('toggle-checkout-btn').disabled = state.cart.length === 0;
+
+      const pct = Math.min(100, (subtotal / 200) * 100);
+      document.getElementById('shipping-bar').style.width = `${pct}%`;
+      document.getElementById('shipping-msg').innerHTML = subtotal >= 200
+        ? `<span class="text-forest font-bold">✓ Free Express Shipping Unlocked!</span>`
+        : `Add <span class="font-bold">$${(200 - subtotal).toFixed(0)} USD</span> more for Free Express Shipping.`;
+
+      const c = document.getElementById('cart-items-container');
+      if (state.cart.length === 0) {
+        c.innerHTML = `<div class="text-center py-10"><p class="font-mono text-xs uppercase text-ink/60">Your archive bag is empty.</p></div>`;
+        document.getElementById('cart-checkout-section').classList.add('hidden');
+        document.getElementById('cart-footer').classList.remove('hidden');
+        return;
+      }
+      c.innerHTML = state.cart.map((item, idx) => {
+        const p = state.products.find(x => x.id === item.id); if (!p) return '';
+        return `
+          <div class="flex gap-3 bg-bone-dark/50 border border-stone p-3 rounded-lg">
+            <div class="w-16 h-16 bg-[#ECE7DA] rounded border border-stone/60 flex items-center justify-center shrink-0 overflow-hidden p-0.5">${renderProductMedia(p, 'w-full h-full object-cover')}</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex justify-between items-start gap-2">
+                <h4 class="font-display uppercase text-sm font-bold truncate">${escapeHtml(p.name)}</h4>
+                <button onclick="removeCartItem(${idx})" class="text-ink/40 hover:text-ink text-xs font-mono cursor-pointer">✕</button>
+              </div>
+              <p class="font-mono text-[10px] text-ink/65">Size: ${escapeHtml(item.size)} • $${Number(p.price).toFixed(0)} USD</p>
+              <div class="flex items-center justify-between mt-2">
+                <div class="inline-flex items-center border border-stone rounded bg-bone">
+                  <button onclick="updateCartItemQty(${idx},-1)" class="px-2 py-0.5 font-mono text-xs cursor-pointer">−</button>
+                  <span class="px-2 py-0.5 font-mono text-xs font-bold">${item.qty}</span>
+                  <button onclick="updateCartItemQty(${idx},1)" class="px-2 py-0.5 font-mono text-xs cursor-pointer">+</button>
+                </div>
+                <span class="font-mono text-xs font-bold">$${(p.price * item.qty).toFixed(0)} USD</span>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function showDrawerCheckout() {
+      document.getElementById('cart-checkout-section').classList.remove('hidden');
+      document.getElementById('cart-footer').classList.add('hidden');
+      document.getElementById('cart-checkout-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.getElementById('drawer-checkout-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const country = document.getElementById('co-country').value;
+      const payment = document.querySelector('input[name="payment-method"]:checked').value;
+      const subtotal = state.cart.reduce((s, i) => { const p = state.products.find(x => x.id === i.id); return s + (p ? p.price * i.qty : 0); }, 0);
+      const orderNum = `SA-${Math.floor(1000 + Math.random() * 9000)}`;
+      document.getElementById('order-receipt-number').textContent = `ORDER #${orderNum}`;
+      document.getElementById('order-receipt-details').innerHTML = `Destination: <strong>${escapeHtml(country)}</strong><br/>Payment: <strong>${escapeHtml(payment)}</strong><br/>Total: <strong>$${subtotal.toFixed(2)} USD</strong>`;
+      document.getElementById('cart-items-container').classList.add('hidden');
+      document.getElementById('cart-checkout-section').classList.add('hidden');
+      document.getElementById('cart-success-section').classList.remove('hidden');
+    });
+
+    function resetAfterOrder() {
+      state.cart = [];
+      document.getElementById('cart-items-container').classList.remove('hidden');
+      document.getElementById('cart-success-section').classList.add('hidden');
+      document.getElementById('cart-footer').classList.remove('hidden');
+      updateCartUI(); closeCartDrawer();
+    }
+
+    const cartOverlay = document.getElementById('cart-overlay');
+    function openCartDrawer() { cartOverlay.classList.remove('hidden'); }
+    function closeCartDrawer() { cartOverlay.classList.add('hidden'); }
+    document.getElementById('open-cart-btn').addEventListener('click', openCartDrawer);
+    document.getElementById('close-cart-btn').addEventListener('click', closeCartDrawer);
+    cartOverlay.addEventListener('click', (e) => { if (e.target === cartOverlay) closeCartDrawer(); });
+
+    document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+      e.preventDefault(); document.getElementById('newsletter-email').value = '';
+      document.getElementById('newsletter-msg').classList.remove('hidden');
+    });
+
+    let toastTimeout;
+    function showToast(msg) {
+      const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('hidden');
+      clearTimeout(toastTimeout); toastTimeout = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    // Boot
+    loadStore(); renderBrandInfo(); renderCatalog(); updateCartUI();
+  </script>
+</body>
+</html>
